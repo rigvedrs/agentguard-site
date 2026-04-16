@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policy-as-Code — agentguard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236C3FC5'/><path d='M10 16l4 4 8-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <button class="mobile-menu-btn" aria-label="Toggle navigation">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <a href="../index.html" class="header-logo">
+    <span class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l3 3 7-7"/></svg></span>
+    agentguard
+    <span class="header-version">v0.2.0</span>
+  </a>
+  <div class="header-search">
+    <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" class="header-search-input" placeholder="Search docs... (Ctrl+K)" disabled>
+  </div>
+  <div class="header-right">
+    <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer" class="header-link" aria-label="GitHub">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Getting Started</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html#installation">Installation</a></li>
+      <li><a href="../index.html#quickstart">Quick Start</a></li>
+      <li><a href="../index.html#features">Features</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Core Concepts</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guard-decorator.html">The @guard Decorator</a></li>
+      <li><a href="./guard-decorator.html#guardconfig">GuardConfig Reference</a></li>
+      <li><a href="./verification-engine.html">Verification Engine</a></li>
+      <li><a href="./calibration.html">Calibration</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Guardrails</div>
+    <ul class="sidebar-nav">
+      <li><a href="./circuit-breaker.html">Circuit Breakers</a></li>
+      <li><a href="./rate-limiting.html">Rate Limiting</a></li>
+      <li><a href="./budget.html">Budget Enforcement</a></li>
+      <li><a href="./guard-decorator.html#retry">Retry &amp; Timeout</a></li>
+      <li><a href="./guard-decorator.html#custom-validators">Custom Validators</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Integrations</div>
+    <ul class="sidebar-nav">
+      <li><a href="./integrations-openai.html">OpenAI &amp; Anthropic</a></li>
+      <li><a href="./integrations-openrouter.html">OpenRouter &amp; Compatible</a></li>
+      <li><a href="./integrations-openrouter.html#langchain">LangChain</a></li>
+      <li><a href="./integrations-crewai.html">CrewAI</a></li>
+      <li><a href="./integrations-autogen.html">AutoGen</a></li>
+      <li><a href="./integrations-openrouter.html#mcp">MCP</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Testing &amp; Observability</div>
+    <ul class="sidebar-nav">
+      <li><a href="./tracing.html">Trace Recording</a></li>
+      <li><a href="./tracing.html#test-generation">Test Generation</a></li>
+      <li><a href="./benchmarking.html">Benchmarking (64 scenarios)</a></li>
+      <li><a href="./telemetry.html">OpenTelemetry</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Advanced</div>
+    <ul class="sidebar-nav">
+      <li><a href="./middleware.html">Middleware Pipeline</a></li>
+      <li><a href="./policy.html">Policy-as-Code</a></li>
+      <li><a href="./multi-agent.html">Multi-Agent Shared State</a></li>
+      <li><a href="./async.html">Async Support</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">API Reference</div>
+    <ul class="sidebar-nav">
+      <li><a href="./api-reference.html">Core Types &amp; Errors</a></li>
+      <li><a href="./api-reference.html#cli">CLI Commands</a></li>
+    </ul>
+  </div>
+</aside>
+<div class="sidebar-overlay"></div>
+
+<main class="main-content">
+  <div class="content-wrapper">
+    <h1>Policy-as-Code</h1>
+    <p class="page-subtitle">Define guard rules in TOML/YAML configuration files. Version-controlled safety policies.</p>
+
+    
+<h2>Overview</h2>
+<p>Define guard rules in TOML or YAML configuration files instead of code. Version-control your safety policies alongside your application.</p>
+
+<h2>Configuration File</h2>
+<p>Create an <code>agentguard.toml</code> file in your project root:</p>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="toml"># agentguard.toml
+
+[defaults]
+validate_input = true
+validate_output = true
+max_retries = 2
+timeout = 30.0
+record = true
+trace_dir = "./traces"
+trace_backend = "sqlite"
+
+[defaults.rate_limit]
+calls_per_minute = 60
+burst = 10
+
+[tools.search_web]
+detect_hallucination = true
+timeout = 15.0
+
+[tools.search_web.rate_limit]
+calls_per_minute = 30
+
+[tools.search_web.hallucination]
+expected_latency_ms = [100, 5000]
+required_fields = ["results", "total"]
+
+[tools.send_email]
+max_retries = 0
+timeout = 60.0
+
+[tools.send_email.budget]
+max_calls_per_session = 10
+mode = "block"
+
+[tools.database_query]
+validate_input = true
+validate_output = true
+
+[tools.database_query.circuit_breaker]
+failure_threshold = 3
+timeout = 120.0</code></pre>
+</div>
+
+<h2>Loading Policies</h2>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">from agentguard import guard, load_policy
+
+# Load from file (auto-detects TOML or YAML)
+policy = load_policy("agentguard.toml")
+
+# Apply policy to tools — decorator reads config by function name
+@guard(policy=policy)
+def search_web(query: str) -> dict:
+    return api.search(query)
+
+@guard(policy=policy)
+def send_email(to: str, subject: str, body: str) -> bool:
+    return email_api.send(to, subject, body)
+
+# search_web gets hallucination detection + 30 calls/min
+# send_email gets 10 calls max + no retries
+# Both inherit defaults: input validation, 2 retries, tracing</code></pre>
+</div>
+
+<h2>CLI Validation</h2>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="bash"># Validate your policy file
+agentguard policy validate agentguard.toml
+
+# Show resolved config for a specific tool
+agentguard policy show search_web --config agentguard.toml
+
+# Diff two policy files
+agentguard policy diff staging.toml production.toml</code></pre>
+</div>
+
+<h2>YAML Support</h2>
+<p>If you prefer YAML:</p>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python"># agentguard.yaml
+defaults:
+  validate_input: true
+  max_retries: 2
+  rate_limit:
+    calls_per_minute: 60
+
+tools:
+  search_web:
+    detect_hallucination: true
+    timeout: 15.0
+    rate_limit:
+      calls_per_minute: 30</code></pre>
+</div>
+
+<h2>Environment-Specific Policies</h2>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">from agentguard import load_policy
+
+# Load different policies per environment
+import os
+env = os.getenv("ENVIRONMENT", "development")
+policy = load_policy(f"policies/{{env}}.toml")
+
+# development.toml — loose limits, verbose tracing
+# staging.toml — production-like limits, full tracing
+# production.toml — strict limits, minimal tracing</code></pre>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-title">✅ Version control your policies</div>
+  <p>Check your <code>agentguard.toml</code> into git. Use PR reviews for policy changes. This gives you an audit trail of who changed safety rules and when.</p>
+</div>
+
+
+
+<h2 id="toml-format">TOML Policy Format</h2>
+<p>All supported fields in <code>agentguard.toml</code>:</p>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">toml</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="toml">version = "1"
+
+[defaults]
+validate_input = true
+max_retries = 2
+record = true
+trace_dir = "./traces"
+trace_backend = "sqlite"
+
+[tools.search_web]
+timeout = 10.0
+detect_hallucination = true
+
+[tools.search_web.rate_limit]
+calls_per_minute = 60
+burst = 10
+
+[tools.search_web.hallucination]
+expected_latency_ms = [100, 5000]
+required_fields = ["results", "total"]
+
+[tools.query_database]
+timeout = 30.0
+
+[tools.query_database.budget]
+max_cost_per_session = 1.00
+cost_per_call = 0.05
+on_exceed = "warn"
+
+[tools.query_database.circuit_breaker]
+failure_threshold = 5
+recovery_timeout = 60
+
+[tools.query_database.retry]
+max_retries = 3
+initial_delay = 0.5
+backoff_factor = 2.0
+max_delay = 30.0
+jitter = true</code></pre>
+</div>
+
+<h2 id="api-functions">API Functions</h2>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">from agentguard.policy import load_policy, apply_policy, validate_policy
+
+# Load and parse a policy file
+policy = load_policy("agentguard.toml")
+# Returns: dict[str, GuardConfig]
+
+# Validate without loading
+errors = validate_policy("agentguard.toml")
+if errors:
+    print("Validation failed:", errors)
+
+# Apply policy to a list of tool functions
+guarded = apply_policy(policy, [search_web, query_db])
+# Returns: dict[str, GuardedTool]
+
+# missing_ok=False raises PolicyError for unmatched tools
+guarded = apply_policy(policy, [search_web], missing_ok=False)</code></pre>
+</div>
+
+<h2 id="cli-policy">CLI Commands</h2>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="bash"># Validate a policy file
+agentguard policy validate agentguard.toml
+
+# Show human-readable summary
+agentguard policy apply agentguard.toml</code></pre>
+</div>
+
+<h2 id="valid-keys">Supported Configuration Keys</h2>
+<table>
+  <thead>
+    <tr><th>Section</th><th>Valid Keys</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Top-level</strong></td><td><code>version</code>, <code>defaults</code>, <code>tools</code></td></tr>
+    <tr><td><strong>defaults / tools.*</strong></td><td><code>validate_input</code>, <code>validate_output</code>, <code>detect_hallucination</code>, <code>max_retries</code>, <code>timeout</code>, <code>record</code>, <code>trace_dir</code>, <code>trace_backend</code>, <code>trace_db_path</code>, <code>session_id</code>, <code>budget</code>, <code>rate_limit</code>, <code>circuit_breaker</code>, <code>retry</code>, <code>hallucination</code></td></tr>
+    <tr><td><strong>budget</strong></td><td><code>max_cost_per_call</code>, <code>max_cost_per_session</code>, <code>max_calls_per_session</code>, <code>alert_threshold</code>, <code>on_exceed</code>, <code>cost_per_call</code></td></tr>
+    <tr><td><strong>rate_limit</strong></td><td><code>calls_per_second</code>, <code>calls_per_minute</code>, <code>calls_per_hour</code>, <code>burst</code>, <code>on_limit</code></td></tr>
+    <tr><td><strong>circuit_breaker</strong></td><td><code>failure_threshold</code>, <code>recovery_timeout</code>, <code>success_threshold</code>, <code>on_open</code></td></tr>
+    <tr><td><strong>retry</strong></td><td><code>max_retries</code>, <code>initial_delay</code>, <code>max_delay</code>, <code>backoff_factor</code>, <code>jitter</code></td></tr>
+  </tbody>
+</table>
+
+
+    <div class="page-nav"><a href="./middleware.html" class="page-nav-item prev"><div class="page-nav-label">Previous</div><div class="page-nav-title">← Middleware Pipeline</div></a><a href="./api-reference.html" class="page-nav-item next"><div class="page-nav-label">Next</div><div class="page-nav-title">API Reference →</div></a></div>
+
+    <a href="https://github.com/rigvedrs/agentguard/edit/main/docs/policy.html" target="_blank" rel="noopener noreferrer" class="edit-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Edit this page on GitHub
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pypi.org/project/awesome-agentguard/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://rigvedrs.github.io/agentguard/" target="_blank" rel="noopener noreferrer">Full Docs</a>
+        <a href="./api-reference.html">API Reference</a>
+        <a href="../index.html">Home</a>
+      </div>
+      <p class="footer-credit">Built by <a href="https://github.com/rigvedshirvalkar" target="_blank" rel="noopener noreferrer">Rigved Shirvalkar</a> · Released under the MIT License</p>
+    </div>
+  </footer>
+</main>
+
+<script src="../app.js"></script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>

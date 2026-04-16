@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference — agentguard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236C3FC5'/><path d='M10 16l4 4 8-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <button class="mobile-menu-btn" aria-label="Toggle navigation">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <a href="../index.html" class="header-logo">
+    <span class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l3 3 7-7"/></svg></span>
+    agentguard
+    <span class="header-version">v0.2.0</span>
+  </a>
+  <div class="header-search">
+    <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" class="header-search-input" placeholder="Search docs... (Ctrl+K)" disabled>
+  </div>
+  <div class="header-right">
+    <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer" class="header-link" aria-label="GitHub">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Getting Started</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html#installation">Installation</a></li>
+      <li><a href="../index.html#quickstart">Quick Start</a></li>
+      <li><a href="../index.html#features">Features</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Core Concepts</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guard-decorator.html">The @guard Decorator</a></li>
+      <li><a href="./guard-decorator.html#guardconfig">GuardConfig Reference</a></li>
+      <li><a href="./verification-engine.html">Verification Engine</a></li>
+      <li><a href="./calibration.html">Calibration</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Guardrails</div>
+    <ul class="sidebar-nav">
+      <li><a href="./circuit-breaker.html">Circuit Breakers</a></li>
+      <li><a href="./rate-limiting.html">Rate Limiting</a></li>
+      <li><a href="./budget.html">Budget Enforcement</a></li>
+      <li><a href="./guard-decorator.html#retry">Retry &amp; Timeout</a></li>
+      <li><a href="./guard-decorator.html#custom-validators">Custom Validators</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Integrations</div>
+    <ul class="sidebar-nav">
+      <li><a href="./integrations-openai.html">OpenAI &amp; Anthropic</a></li>
+      <li><a href="./integrations-openrouter.html">OpenRouter &amp; Compatible</a></li>
+      <li><a href="./integrations-openrouter.html#langchain">LangChain</a></li>
+      <li><a href="./integrations-crewai.html">CrewAI</a></li>
+      <li><a href="./integrations-autogen.html">AutoGen</a></li>
+      <li><a href="./integrations-openrouter.html#mcp">MCP</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Testing &amp; Observability</div>
+    <ul class="sidebar-nav">
+      <li><a href="./tracing.html">Trace Recording</a></li>
+      <li><a href="./tracing.html#test-generation">Test Generation</a></li>
+      <li><a href="./benchmarking.html">Benchmarking (64 scenarios)</a></li>
+      <li><a href="./telemetry.html">OpenTelemetry</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Advanced</div>
+    <ul class="sidebar-nav">
+      <li><a href="./middleware.html">Middleware Pipeline</a></li>
+      <li><a href="./policy.html">Policy-as-Code</a></li>
+      <li><a href="./multi-agent.html">Multi-Agent Shared State</a></li>
+      <li><a href="./async.html">Async Support</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">API Reference</div>
+    <ul class="sidebar-nav">
+      <li><a href="./api-reference.html">Core Types &amp; Errors</a></li>
+      <li><a href="./api-reference.html#cli">CLI Commands</a></li>
+    </ul>
+  </div>
+</aside>
+<div class="sidebar-overlay"></div>
+
+<main class="main-content">
+  <div class="content-wrapper">
+    <h1>API Reference</h1>
+    <p class="page-subtitle">Complete listing of all public classes, functions, errors, and CLI commands.</p>
+
+    
+<h2>Core</h2>
+
+<h3><code>guard</code></h3>
+<p>Main decorator. Can be used with or without arguments.</p>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">from agentguard import guard
+
+@guard                                    # No-arg form
+@guard(validate_input=True)               # With options
+@guard(config=GuardConfig(...))           # With config object</code></pre>
+</div>
+
+<h3><code>GuardConfig</code></h3>
+<p>Reusable configuration dataclass. See <a href="./guard-decorator.html#guardconfig">GuardConfig Reference</a> for all fields.</p>
+
+<h3><code>HallucinationDetector</code></h3>
+<p>Standalone hallucination detection. See <a href="./hallucination.html">Hallucination Detection</a>.</p>
+
+<h3><code>SharedState</code></h3>
+<p>Cross-agent state coordination. See <a href="./middleware.html#shared-state">Shared State</a>.</p>
+
+<hr>
+
+<h2>Config Classes</h2>
+
+<h3><code>CircuitBreakerConfig</code></h3>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">CircuitBreakerConfig(
+    failure_threshold: int = 5,
+    success_threshold: int = 2,
+    timeout: float = 60.0,
+    half_open_max_calls: int = 3,
+    excluded_exceptions: tuple = (),
+)</code></pre>
+</div>
+
+<h3><code>RateLimitConfig</code></h3>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">RateLimitConfig(
+    calls_per_second: float = None,
+    calls_per_minute: float = None,
+    calls_per_hour: float = None,
+    burst: int = 10,
+    block: bool = True,
+)</code></pre>
+</div>
+
+<h3><code>BudgetConfig</code></h3>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">BudgetConfig(
+    max_cost_per_call: float = None,
+    max_cost_per_session: float = None,
+    max_calls_per_session: int = None,
+    alert_threshold: float = 0.8,
+    on_exceed: GuardAction = GuardAction.BLOCK,
+    cost_per_call: float = None,
+    use_dynamic_llm_costs: bool = True,
+    model_pricing_overrides: dict | None = None,
+    record_llm_spend: bool = True,
+)</code></pre>
+</div>
+
+<p>For real model-call spend tracking, use <code>guard_openai_client</code>, <code>guard_openai_compatible_client</code>, or <code>guard_anthropic_client</code> together with a <code>TokenBudget</code>.</p>
+
+<h3><code>RetryConfig</code></h3>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">RetryConfig(
+    max_retries: int = 3,
+    initial_delay: float = 0.5,
+    backoff_factor: float = 2.0,
+    max_delay: float = 30.0,
+    jitter: bool = True,
+    retry_on: tuple = (Exception,),
+)</code></pre>
+</div>
+
+<hr>
+
+<h2 id="errors">Error Classes</h2>
+<table>
+  <thead><tr><th>Error</th><th>Raised When</th></tr></thead>
+  <tbody>
+    <tr><td><code>GuardError</code></td><td>Base class for all agentguard errors</td></tr>
+    <tr><td><code>ValidationError</code></td><td>Input or output validation fails</td></tr>
+    <tr><td><code>HallucinationError</code></td><td>Hallucination confidence exceeds threshold</td></tr>
+    <tr><td><code>CircuitOpenError</code></td><td>Circuit breaker is in OPEN state</td></tr>
+    <tr><td><code>RateLimitExceeded</code></td><td>Rate limit bucket is empty</td></tr>
+    <tr><td><code>BudgetExceeded</code></td><td>Session budget has been exhausted</td></tr>
+    <tr><td><code>TimeoutError</code></td><td>Tool execution exceeded timeout</td></tr>
+    <tr><td><code>RetryExhausted</code></td><td>All retry attempts have failed</td></tr>
+  </tbody>
+</table>
+
+<p>All errors include useful attributes:</p>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">from agentguard.errors import CircuitOpenError, RateLimitExceeded
+
+try:
+    result = my_tool("hello")
+except CircuitOpenError as e:
+    print(e.retry_after)     # Seconds until circuit half-opens
+    print(e.failure_count)   # Number of failures that triggered open
+except RateLimitExceeded as e:
+    print(e.retry_after)     # Seconds until a token is available
+    print(e.limit)           # The rate limit that was exceeded</code></pre>
+</div>
+
+<hr>
+
+<h2 id="cli">CLI Commands</h2>
+<table>
+  <thead><tr><th>Command</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>agentguard generate</code></td><td>Generate pytest tests from trace stores</td></tr>
+    <tr><td><code>agentguard traces list</code></td><td>List trace sessions</td></tr>
+    <tr><td><code>agentguard traces show</code></td><td>Inspect a trace session</td></tr>
+    <tr><td><code>agentguard traces report</code></td><td>Generate a JSON report from traces</td></tr>
+    <tr><td><code>agentguard benchmark</code></td><td>Run benchmarking suite against LLM models</td></tr>
+    <tr><td><code>agentguard policy validate</code></td><td>Validate a policy configuration file</td></tr>
+    <tr><td><code>agentguard policy apply</code></td><td>Show resolved config from a policy file</td></tr>
+  </tbody>
+</table>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">bash</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="bash"># Examples
+agentguard generate ./traces --output ./tests/test_generated.py
+agentguard traces list ./traces
+agentguard traces report ./traces --output report.json
+agentguard benchmark --model gpt-4o-mini
+agentguard policy validate agentguard.toml
+agentguard policy apply agentguard.toml</code></pre>
+</div>
+
+
+
+<h2 id="verification">Verification Engine Types</h2>
+
+<h3><code>VerificationEngine</code></h3>
+<p>Bayesian multi-signal verification engine. Main methods:</p>
+<table>
+  <thead><tr><th>Method</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>register_tool_profile(name, ...)</code></td><td>Register expected behaviour for a tool</td></tr>
+    <tr><td><code>verify(tool_name, result, execution_time_ms, ...)</code></td><td>Run full tiered Bayesian verification</td></tr>
+    <tr><td><code>calibrate(tool_name=None, ...)</code></td><td>Tune detection sensitivity</td></tr>
+    <tr><td><code>get_calibration(tool_name=None)</code></td><td>Inspect current calibration settings</td></tr>
+    <tr><td><code>record_feedback(tool_name, score, was_hallucination)</code></td><td>Provide labelled feedback for adaptive learning</td></tr>
+  </tbody>
+</table>
+
+<h3><code>VerificationResult</code></h3>
+<p>Returned by <code>engine.verify()</code>. Fields: <code>verdict</code> (<code>"accept"</code>/<code>"flag"</code>/<code>"block"</code>), <code>confidence</code>, <code>signals</code>, <code>tier_reached</code>, <code>explanation</code>, <code>prior</code>, <code>posterior</code>, <code>is_hallucinated</code>, <code>reason</code>.</p>
+
+<h3><code>SignalResult</code></h3>
+<p>Per-signal detail. Fields: <code>fired</code> (bool), <code>score</code> (0&ndash;1), <code>detail</code> (str), <code>likelihood_ratio</code> (float).</p>
+
+<h3><code>VerificationTier</code></h3>
+<p>Enum: <code>TIER_0</code> (zero-cost pre-checks only), <code>TIER_1</code> (post-execution checks added), <code>TIER_2</code> (reserved).</p>
+
+<h2 id="baselines">Baseline &amp; SPC Types</h2>
+
+<h3><code>ToolBaseline</code></h3>
+<p>Maintains running statistics per tool. Methods: <code>record()</code>, <code>check_anomaly()</code>, <code>to_dict()</code>. Tracks latency, response size, field frequency, and numeric value ranges.</p>
+
+<h3><code>RunningStats</code></h3>
+<p>Online mean/variance via Welford&rsquo;s algorithm. Properties: <code>count</code>, <code>mean</code>, <code>variance</code>, <code>std</code>, <code>recent_values</code>. Method: <code>update(value)</code>.</p>
+
+<h3><code>SPCResult</code></h3>
+<p>Result of SPC check. Fields: <code>is_anomalous</code> (bool), <code>anomalies</code> (list of <code>SPCAnomaly</code>), <code>score</code> (0&ndash;1).</p>
+
+<h3><code>SPCAnomaly</code></h3>
+<p>Single SPC rule violation. Fields: <code>rule</code>, <code>field</code>, <code>value</code>, <code>sigma_distance</code>, <code>description</code>.</p>
+
+<h2 id="adaptive-types">Adaptive Threshold Types</h2>
+
+<h3><code>AdaptiveThresholdManager</code></h3>
+<p>Learns per-tool thresholds from feedback using EMA. Methods: <code>get_threshold()</code>, <code>record_feedback()</code>, <code>get_prior()</code>, <code>update_likelihood_ratio()</code>, <code>reset()</code>.</p>
+
+<h3><code>ThresholdStats</code></h3>
+<p>Per-tool stats. Fields: <code>tool_name</code>, <code>threshold</code>, <code>total_feedback</code>, <code>hallucination_count</code>, <code>correct_count</code>, <code>ema_hallucination_rate</code>.</p>
+
+<h2 id="consistency-types">Consistency Types</h2>
+
+<h3><code>ConsistencyTracker</code></h3>
+<p>Tracks tool outputs across calls. Methods: <code>record()</code>, <code>check_session_consistency()</code>, <code>check_historical_consistency()</code>, <code>clear_session()</code>.</p>
+
+<h3><code>ConsistencyResult</code> / <code>ConsistencyViolation</code></h3>
+<p>Result of consistency checks. <code>ConsistencyViolation</code> fields: <code>kind</code>, <code>field</code>, <code>current_value</code>, <code>prior_value</code>, <code>severity</code>, <code>description</code>.</p>
+
+<h2 id="middleware-types">Middleware Types</h2>
+
+<h3><code>MiddlewareChain</code></h3>
+<p>Ordered list of middleware. Methods: <code>use(mw)</code>, <code>build(terminal)</code>, <code>run(ctx, terminal)</code>, <code>copy()</code>, <code>prepend(mw)</code>.</p>
+
+<h3><code>MiddlewareContext</code></h3>
+<p>Context passed through the chain. Fields: <code>tool_name</code>, <code>args</code>, <code>kwargs</code>, <code>config</code>, <code>metadata</code>, <code>timestamps</code>, <code>call_id</code>. Methods: <code>mark(label)</code>, <code>elapsed_ms(since)</code>.</p>
+
+<h2 id="shared-types">Multi-Agent Shared Types</h2>
+
+<h3><code>SharedBudget</code></h3>
+<p>Thread-safe shared budget pool. Properties: <code>.config</code>, <code>.session_spend</code>, <code>.session_calls</code>. Methods: <code>stats()</code>, <code>reset()</code>, <code>check_pre_call()</code>.</p>
+
+<h3><code>SharedCircuitBreaker</code></h3>
+<p>Thread-safe shared circuit breaker. Properties: <code>.config</code>, <code>.circuit_state</code>. Methods: <code>check()</code>, <code>record_success()</code>, <code>record_failure()</code>, <code>reset()</code>, <code>stats()</code>.</p>
+
+<h2 id="integration-types">Integration Types</h2>
+
+<h3><code>GuardedCrewAITool</code></h3>
+<p>Wraps CrewAI tools with agentguard. Methods: <code>run()</code>, <code>arun()</code>, <code>to_crewai_tool()</code>. Attributes: <code>name</code>, <code>description</code>, <code>guarded_fn</code>.</p>
+
+<h3><code>GuardedAutoGenTool</code></h3>
+<p>Wraps AutoGen functions. Methods: <code>__call__()</code>, <code>acall()</code>, <code>as_function()</code>, <code>register(llm, exec)</code>. Attributes: <code>name</code>, <code>description</code>, <code>guarded_fn</code>.</p>
+
+<h2 id="benchmark-types">Benchmark Types</h2>
+
+<h3><code>BenchmarkRunner</code></h3>
+<p>Orchestrates benchmark execution. Methods: <code>add_scenario()</code>, <code>add_scenarios()</code>, <code>run(model, base_url, api_key)</code>, <code>compare(results_list)</code>.</p>
+
+<h3><code>BenchmarkResults</code></h3>
+<p>Aggregate results. Properties: <code>tool_call_accuracy</code>, <code>parameter_accuracy</code>, <code>hallucination_rate</code>, <code>avg_latency_ms</code>. Methods: <code>summary()</code>, <code>by_category()</code>, <code>to_report()</code>.</p>
+
+<h3><code>BenchmarkScenario</code></h3>
+<p>Single test case. Fields: <code>name</code>, <code>description</code>, <code>category</code>, <code>tools</code>, <code>messages</code>, <code>expected_tool_calls</code>, <code>validate_fn</code>, <code>tags</code>.</p>
+
+<h3><code>BuiltinScenarios</code></h3>
+<p>Static methods returning scenario lists: <code>BASIC_TOOL_CALLING</code>, <code>MULTI_TOOL_SELECTION</code>, <code>HALLUCINATION_RESISTANCE</code>, <code>PARAMETER_EXTRACTION</code>, <code>TOOL_SELECTION</code>, <code>ERROR_HANDLING</code>, <code>ALL</code>.</p>
+
+<h2 id="telemetry-types">Telemetry Types</h2>
+
+<h3><code>instrument_agentguard(tool_names=None)</code></h3>
+<p>Enable OpenTelemetry instrumentation for guarded tools.</p>
+
+<h3><code>StructuredLogger</code></h3>
+<p>Zero-dependency JSON-lines logger. Methods: <code>after_call_hook()</code>, <code>get_records()</code>, <code>clear()</code>, <code>log_event()</code>, <code>log_hallucination()</code>.</p>
+
+<h3><code>guard_span(name, tool_name, **attributes)</code></h3>
+<p>Context manager for custom OTel spans.</p>
+
+<h2 id="provider">Provider Types</h2>
+
+<h3><code>Provider</code> enum</h3>
+<p>Supported providers: <code>OPENAI</code>, <code>ANTHROPIC</code>, <code>OPENROUTER</code>, <code>GROQ</code>, <code>TOGETHER</code>, <code>FIREWORKS</code>, <code>CUSTOM</code>.</p>
+
+<h3><code>Providers</code> registry</h3>
+<p>Static methods for provider detection and configuration.</p>
+
+
+    <div class="page-nav"><a href="./policy.html" class="page-nav-item prev"><div class="page-nav-label">Previous</div><div class="page-nav-title">← Policy-as-Code</div></a></div>
+
+    <a href="https://github.com/rigvedrs/agentguard/edit/main/docs/api-reference.html" target="_blank" rel="noopener noreferrer" class="edit-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Edit this page on GitHub
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pypi.org/project/awesome-agentguard/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://rigvedrs.github.io/agentguard/" target="_blank" rel="noopener noreferrer">Full Docs</a>
+        <a href="./api-reference.html">API Reference</a>
+        <a href="../index.html">Home</a>
+      </div>
+      <p class="footer-credit">Built by <a href="https://github.com/rigvedshirvalkar" target="_blank" rel="noopener noreferrer">Rigved Shirvalkar</a> · Released under the MIT License</p>
+    </div>
+  </footer>
+</main>
+
+<script src="../app.js"></script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>agentguard — Runtime budget control and tool-call reliability for AI agents</title>
+  <meta name="description" content="Python library for AI agents that need hard budget caps and trustworthy tool execution. Real LLM spend tracking, tool validation, response verification, and tracing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236C3FC5'/><path d='M10 16l4 4 8-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <button class="mobile-menu-btn" aria-label="Toggle navigation">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <a href="./index.html" class="header-logo">
+    <span class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 13l3 3 7-7"/>
+      </svg>
+    </span>
+    agentguard
+    <span class="header-version">v0.2.0</span>
+  </a>
+  <div class="header-search">
+    <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" class="header-search-input" placeholder="Search docs... (Ctrl+K)" disabled>
+  </div>
+  <div class="header-right">
+    <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer" class="header-link" aria-label="GitHub">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+      </svg>
+    </a>
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Getting Started</div>
+    <ul class="sidebar-nav">
+      <li><a href="#installation">Installation</a></li>
+      <li><a href="#quickstart">Quick Start</a></li>
+      <li><a href="#features">Features</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Core Concepts</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guides/guard-decorator.html">The @guard Decorator</a></li>
+      <li><a href="./guides/guard-decorator.html#guardconfig">GuardConfig Reference</a></li>
+      <li><a href="./guides/verification-engine.html">Verification Engine</a></li>
+      <li><a href="./guides/calibration.html">Calibration</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Guardrails</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guides/circuit-breaker.html">Circuit Breakers</a></li>
+      <li><a href="./guides/rate-limiting.html">Rate Limiting</a></li>
+      <li><a href="./guides/budget.html">Budget Enforcement</a></li>
+      <li><a href="./guides/guard-decorator.html#retry">Retry &amp; Timeout</a></li>
+      <li><a href="./guides/guard-decorator.html#custom-validators">Custom Validators</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Integrations</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guides/integrations-openai.html">OpenAI &amp; Anthropic</a></li>
+      <li><a href="./guides/integrations-openrouter.html">OpenRouter &amp; Compatible</a></li>
+      <li><a href="./guides/integrations-openrouter.html#langchain">LangChain</a></li>
+      <li><a href="./guides/integrations-crewai.html">CrewAI</a></li>
+      <li><a href="./guides/integrations-autogen.html">AutoGen</a></li>
+      <li><a href="./guides/integrations-openrouter.html#mcp">MCP</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Testing &amp; Observability</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guides/tracing.html">Trace Recording</a></li>
+      <li><a href="./guides/tracing.html#test-generation">Test Generation</a></li>
+      <li><a href="./guides/benchmarking.html">Benchmarking (64 scenarios)</a></li>
+      <li><a href="./guides/telemetry.html">OpenTelemetry</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Advanced</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guides/middleware.html">Middleware Pipeline</a></li>
+      <li><a href="./guides/policy.html">Policy-as-Code</a></li>
+      <li><a href="./guides/multi-agent.html">Multi-Agent Shared State</a></li>
+      <li><a href="./guides/async.html">Async Support</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">API Reference</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guides/api-reference.html">Core Types &amp; Errors</a></li>
+      <li><a href="./guides/api-reference.html#cli">CLI Commands</a></li>
+    </ul>
+  </div>
+</aside>
+<div class="sidebar-overlay"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-logo">agentguard</div>
+    <p class="hero-tagline">Runtime budget control and tool-call reliability for AI agents</p>
+    <p class="hero-sub">
+      Hard spend caps · Real LLM cost tracking · Tool validation · Response verification · Shared multi-agent budgets · Tracing and tests
+    </p>
+    <div class="hero-install">
+      <code>pip install awesome-agentguard</code>
+      <button class="copy-btn" aria-label="Copy install command">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy
+      </button>
+    </div>
+    <div class="hero-badge">
+      <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer">
+        <img src="https://img.shields.io/badge/GitHub-%E2%98%85_Star-6C3FC5?style=flat-square&logo=github&logoColor=white" alt="GitHub Stars">
+      </a>
+      <a href="https://pypi.org/project/awesome-agentguard/" target="_blank" rel="noopener noreferrer">
+        <img src="https://img.shields.io/badge/PyPI-v0.2.0-6C3FC5?style=flat-square&logo=pypi&logoColor=white" alt="PyPI version">
+      </a>
+    </div>
+    <div class="hero-buttons">
+      <a href="#quickstart" class="btn btn-primary">
+        Get Started
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://rigvedrs.github.io/agentguard/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        Full Docs
+      </a>
+      <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        View on GitHub
+      </a>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <!-- QUICK START -->
+    <section id="quickstart">
+      <h2>Quick Start</h2>
+      <p>Start with the two things teams actually need in production: keep runs inside budget and make tool calls trustworthy.</p>
+
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span class="code-block-lang">python</span>
+          <button class="copy-btn" aria-label="Copy code">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <pre><code data-lang="python">import os
+from openai import OpenAI
+
+from agentguard import TokenBudget, guard
+from agentguard.integrations import guard_openai_client
+
+# 1. Put a hard cap on model spend
+budget = TokenBudget(max_cost_per_session=5.00, max_calls_per_session=100)
+client = guard_openai_client(
+    OpenAI(api_key=os.getenv("OPENAI_API_KEY")),
+    budget=budget,
+)
+
+# 2. Guard the tools your agent depends on
+@guard(validate_input=True, verify_response=True, max_retries=2)
+def search_web(query: str) -> dict:
+    return requests.get(f"https://api.search.com?q={query}").json()</code></pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Zero config works too
+        </div>
+        <p>Use <code>@guard</code> with no arguments for basic wrapping, then layer in budgets and response profiles as your agent gets more expensive or more critical.</p>
+      </div>
+    </section>
+
+    <!-- INSTALLATION -->
+    <section id="installation">
+      <h2>Installation</h2>
+      <p>Install agentguard from PyPI:</p>
+
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span class="code-block-lang">bash</span>
+          <button class="copy-btn" aria-label="Copy code">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <pre><code data-lang="bash">pip install awesome-agentguard</code></pre>
+      </div>
+
+      <h3>Optional Dependencies</h3>
+      <div class="code-block-wrapper">
+        <div class="code-block-header">
+          <span class="code-block-lang">bash</span>
+          <button class="copy-btn" aria-label="Copy code">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+        <pre><code data-lang="bash">pip install awesome-agentguard[all]        # OpenAI + Anthropic + LangChain integrations
+pip install awesome-agentguard[costs]      # LiteLLM-backed real LLM cost tracking
+pip install awesome-agentguard[rich]       # Rich terminal output</code></pre>
+      </div>
+
+      <p><strong>Requirements:</strong> Python 3.10+ · Only core dependency: <code>pydantic&gt;=2.0</code>.</p>
+      <p>Want the full technical documentation, API reference, and deeper guides? Visit the detailed docs at <a href="https://rigvedrs.github.io/agentguard/" target="_blank" rel="noopener noreferrer">rigvedrs.github.io/agentguard/</a>.</p>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <h2>Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="feature-title">Budget Enforcement</div>
+          <div class="feature-desc">Cap spend per call, per session, or across multiple agents. Block or warn before a loop turns into a bill.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          </div>
+          <div class="feature-title">Real LLM Cost Tracking</div>
+          <div class="feature-desc">Wrap OpenAI, Anthropic, and compatible clients to read provider usage, resolve pricing, and record spend automatically.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div class="feature-title">Circuit Breakers</div>
+          <div class="feature-desc">CLOSED → OPEN → HALF_OPEN state machine. Prevent cascading failures when tools go down.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="feature-title">Rate Limiting</div>
+          <div class="feature-desc">Token bucket algorithm. Per-second, per-minute, or per-hour limits with burst allowance.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div class="feature-title">Verification Engine</div>
+          <div class="feature-desc">Bayesian multi-signal fusion with calibrated likelihood ratios, SPC baselines, and adaptive thresholds for tool-result verification.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </div>
+          <div class="feature-title">Retry with Backoff</div>
+          <div class="feature-desc">Exponential backoff with jitter. Configurable max retries, delays, backoff factor.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="feature-title">Trace Recording</div>
+          <div class="feature-desc">SQLite-backed trace storage with JSONL import/export, local dashboard inspection, and generated tests from real runs.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="feature-title">64-Scenario Benchmarks</div>
+          <div class="feature-desc">Compare LLM models on tool-calling accuracy across 6 categories. GPT-4o-mini: 95.3% accuracy.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <div class="feature-title">Input/Output Validation</div>
+          <div class="feature-desc">Automatic type validation from Python type hints. Catch wrong parameters before execution and reject malformed outputs early.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="feature-title">Multi-Agent State</div>
+          <div class="feature-desc">SharedBudget and SharedCircuitBreaker across agents. Thread-safe, registry-based state sharing.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="feature-title">Middleware Pipeline</div>
+          <div class="feature-desc">Composable middleware chain around every tool call. Auth, logging, timing — sync or async.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="feature-title">Policy-as-Code</div>
+          <div class="feature-desc">Define guard rules in TOML/YAML files. Version-controlled safety policies across teams.</div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- POWERED BY RESEARCH -->
+    <section id="research">
+      <h2>Why This Shape</h2>
+      <p>agentguard is pitched around two problems teams feel first in production: runaway spend and untrustworthy tool execution. The verification engine is a big part of the second problem, and it is backed by a substantial research base.</p>
+      <ul>
+        <li><strong>Latency-as-proof</strong> — <em>What it is:</em> use runtime as a sanity check (a real network/database call can’t consistently finish in ~0–2ms). <em>Why:</em> catches “tool-result hallucinations” early when a tool claims it ran but the timing makes that basically impossible.</li>
+        <li><strong>Log-odds Bayesian fusion</strong> — <em>What it is:</em> convert each weak signal (latency, schema validity, past accuracy, etc.) into a log-likelihood ratio, then add them up. <em>Why:</em> combining evidence becomes stable and interpretable (each signal contributes a clear “push” toward trust or distrust).</li>
+        <li><strong>Western Electric SPC rules</strong> — <em>What it is:</em> classic Statistical Process Control heuristics (a small set of rules) for spotting when a metric’s behavior shifts. <em>Why:</em> detects regressions like “this tool suddenly got flaky” without needing a perfect model of the tool.</li>
+        <li><strong>Cross-session consistency</strong> — <em>What it is:</em> compare today’s tool outputs to historical outputs for the same tool + args pattern. <em>Why:</em> flags surprising deviations (often a bug, stale data, or fabrication) when the “same question” starts returning incompatible answers.</li>
+        <li><strong>Adaptive thresholds</strong> — <em>What it is:</em> update decision thresholds over time with an Exponential Moving Average (EMA) from real feedback. <em>Why:</em> reduces false alarms and improves detection as your environment changes (new infra, new data, new models).</li>
+      </ul>
+    </section>
+
+    <!-- FRAMEWORK SUPPORT -->
+    <section id="frameworks">
+      <h2>Framework Support</h2>
+      <p>Works with every major AI framework and provider out of the box, while keeping one consistent runtime layer for both budget control and tool-call safety.</p>
+      <div class="frameworks">
+        <span class="framework-item">⚡ OpenAI</span>
+        <span class="framework-item">🔮 Anthropic</span>
+        <span class="framework-item">🔀 OpenRouter</span>
+        <span class="framework-item">🚀 Groq</span>
+        <span class="framework-item">🤝 Together AI</span>
+        <span class="framework-item">🔥 Fireworks AI</span>
+        <span class="framework-item">🦜 LangChain</span>
+        <span class="framework-item">👥 CrewAI</span>
+        <span class="framework-item">🤖 AutoGen</span>
+        <span class="framework-item">🔌 MCP</span>
+      </div>
+      <p>agentguard also supports real response-based LLM cost tracking for OpenAI, Anthropic, and OpenAI-compatible providers via optional LiteLLM-backed pricing.</p>
+    </section>
+
+    <!-- NEXT STEPS -->
+    <div class="page-nav">
+      <a href="./guides/guard-decorator.html" class="page-nav-item next" style="margin-left: auto;">
+        <div class="page-nav-label">Next</div>
+        <div class="page-nav-title">The @guard Decorator →</div>
+      </a>
+    </div>
+
+    <a href="https://github.com/rigvedrs/agentguard/edit/main/docs/index.md" target="_blank" rel="noopener noreferrer" class="edit-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Edit this page on GitHub
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pypi.org/project/awesome-agentguard/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://rigvedrs.github.io/agentguard/" target="_blank" rel="noopener noreferrer">Full Docs</a>
+        <a href="./guides/api-reference.html">API Reference</a>
+        <a href="./guides/guard-decorator.html">Documentation</a>
+      </div>
+      <p class="footer-credit">Built by <a href="https://github.com/rigvedshirvalkar" target="_blank" rel="noopener noreferrer">Rigved Shirvalkar</a> · Released under the MIT License</p>
+    </div>
+  </footer>
+</main>
+
+<script src="./app.js"></script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>

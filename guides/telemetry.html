@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenTelemetry &amp; Structured Logging — agentguard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236C3FC5'/><path d='M10 16l4 4 8-8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <button class="mobile-menu-btn" aria-label="Toggle navigation">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <a href="../index.html" class="header-logo">
+    <span class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l3 3 7-7"/></svg></span>
+    agentguard
+    <span class="header-version">v0.2.0</span>
+  </a>
+  <div class="header-search">
+    <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" class="header-search-input" placeholder="Search docs... (Ctrl+K)" disabled>
+  </div>
+  <div class="header-right">
+    <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer" class="header-link" aria-label="GitHub">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Getting Started</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html#installation">Installation</a></li>
+      <li><a href="../index.html#quickstart">Quick Start</a></li>
+      <li><a href="../index.html#features">Features</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Core Concepts</div>
+    <ul class="sidebar-nav">
+      <li><a href="./guard-decorator.html">The @guard Decorator</a></li>
+      <li><a href="./guard-decorator.html#guardconfig">GuardConfig Reference</a></li>
+      <li><a href="./verification-engine.html">Verification Engine</a></li>
+      <li><a href="./calibration.html">Calibration</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Guardrails</div>
+    <ul class="sidebar-nav">
+      <li><a href="./circuit-breaker.html">Circuit Breakers</a></li>
+      <li><a href="./rate-limiting.html">Rate Limiting</a></li>
+      <li><a href="./budget.html">Budget Enforcement</a></li>
+      <li><a href="./guard-decorator.html#retry">Retry &amp; Timeout</a></li>
+      <li><a href="./guard-decorator.html#custom-validators">Custom Validators</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Integrations</div>
+    <ul class="sidebar-nav">
+      <li><a href="./integrations-openai.html">OpenAI &amp; Anthropic</a></li>
+      <li><a href="./integrations-openrouter.html">OpenRouter &amp; Compatible</a></li>
+      <li><a href="./integrations-openrouter.html#langchain">LangChain</a></li>
+      <li><a href="./integrations-crewai.html">CrewAI</a></li>
+      <li><a href="./integrations-autogen.html">AutoGen</a></li>
+      <li><a href="./integrations-openrouter.html#mcp">MCP</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Testing &amp; Observability</div>
+    <ul class="sidebar-nav">
+      <li><a href="./tracing.html">Trace Recording</a></li>
+      <li><a href="./tracing.html#test-generation">Test Generation</a></li>
+      <li><a href="./benchmarking.html">Benchmarking (64 scenarios)</a></li>
+      <li><a href="./telemetry.html">OpenTelemetry</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">Advanced</div>
+    <ul class="sidebar-nav">
+      <li><a href="./middleware.html">Middleware Pipeline</a></li>
+      <li><a href="./policy.html">Policy-as-Code</a></li>
+      <li><a href="./multi-agent.html">Multi-Agent Shared State</a></li>
+      <li><a href="./async.html">Async Support</a></li>
+    </ul>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">API Reference</div>
+    <ul class="sidebar-nav">
+      <li><a href="./api-reference.html">Core Types &amp; Errors</a></li>
+      <li><a href="./api-reference.html#cli">CLI Commands</a></li>
+    </ul>
+  </div>
+</aside>
+<div class="sidebar-overlay"></div>
+
+<main class="main-content">
+  <div class="content-wrapper">
+    <h1>OpenTelemetry &amp; Structured Logging</h1>
+    <p class="page-subtitle">Instrument agentguard with OpenTelemetry spans or the zero-dependency StructuredLogger.</p>
+
+
+<h2 id="overview">Overview</h2>
+<p>The <code>agentguard.telemetry</code> module provides two complementary observability strategies:</p>
+<ol>
+  <li><strong>Built-in trace platform</strong> — SQLite persistence, CLI inspection, JSONL import/export, and a local dashboard</li>
+  <li><strong>OpenTelemetry tracing</strong> — emits spans and events to any OTel-compatible backend (Jaeger, Zipkin, Datadog, etc.)</li>
+  <li><strong>StructuredLogger</strong> — a zero-dependency JSON-lines logger that works everywhere</li>
+</ol>
+<p>Recommended split: use the built-in SQLite trace platform for local operator workflows, JSONL for portable replay fixtures, and OpenTelemetry when traces need to join an existing platform-wide backend.</p>
+
+<h2 id="otel">OpenTelemetry Integration</h2>
+<p>Call <code>instrument_agentguard()</code> once at startup to auto-instrument all guarded tools:</p>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">from agentguard.telemetry import instrument_agentguard
+
+# Instrument all guarded tools
+instrument_agentguard()
+
+# Or target specific tools
+instrument_agentguard(tool_names=["search_web", "query_db"])</code></pre>
+</div>
+
+<h3>Emitted Spans</h3>
+<table>
+  <thead>
+    <tr><th>Span Name</th><th>Kind</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>agentguard.tool_call</code></td><td>Parent</td><td>Wraps the entire tool call lifecycle</td></tr>
+    <tr><td><code>agentguard.guard.input_validation</code></td><td>Child</td><td>Input validation phase</td></tr>
+    <tr><td><code>agentguard.guard.output_validation</code></td><td>Child</td><td>Output validation phase</td></tr>
+    <tr><td><code>agentguard.guard.hallucination_check</code></td><td>Child</td><td>Hallucination detection (when enabled)</td></tr>
+    <tr><td><code>agentguard.guard.circuit_breaker_check</code></td><td>Child</td><td>Circuit breaker state check</td></tr>
+    <tr><td><code>agentguard.guard.rate_limit_check</code></td><td>Child</td><td>Rate limit check</td></tr>
+    <tr><td><code>agentguard.guard.budget_check</code></td><td>Child</td><td>Budget enforcement check</td></tr>
+  </tbody>
+</table>
+
+<h3>Span Attributes</h3>
+<p>The parent <code>agentguard.tool_call</code> span includes these attributes:</p>
+<ul>
+  <li><code>agentguard.tool.name</code> — tool function name</li>
+  <li><code>agentguard.tool.status</code> — <code>success</code>, <code>failed</code>, <code>circuit_open</code>, etc.</li>
+  <li><code>agentguard.tool.execution_time_ms</code> — wall-clock time</li>
+  <li><code>agentguard.tool.retry_count</code> — number of retries</li>
+</ul>
+
+<h3>Events Emitted</h3>
+<ul>
+  <li><code>agentguard.hallucination_detected</code> — with <code>confidence</code> attribute</li>
+  <li><code>agentguard.circuit_breaker_opened</code></li>
+  <li><code>agentguard.budget_exceeded</code></li>
+  <li><code>agentguard.retry</code> — with <code>attempt</code> attribute</li>
+</ul>
+
+<h3>Custom Spans</h3>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">from agentguard.telemetry import guard_span
+
+# Emit a custom span for code outside @guard
+with guard_span("custom_check", tool_name="my_tool"):
+    perform_custom_check()</code></pre>
+</div>
+
+<h2 id="structured-logger">StructuredLogger</h2>
+<p>A zero-dependency alternative that writes JSON-lines to stdout or any file-like object:</p>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">from agentguard.telemetry import StructuredLogger
+from agentguard import guard
+
+logger = StructuredLogger(
+    include_args=False,  # Don't log arguments (privacy)
+    buffer=True,         # Keep records in memory
+)
+
+@guard(after_call=logger.after_call_hook)
+def my_tool(x: str) -> str:
+    return x.upper()
+
+my_tool("hello")
+
+# Retrieve captured records
+records = logger.get_records()
+# [{{
+#   "event": "agentguard.tool_call",
+#   "tool_name": "my_tool",
+#   "status": "success",
+#   "execution_time_ms": 0.123,
+#   ...
+# }}]</code></pre>
+</div>
+
+<h3>Manual Event Logging</h3>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python">logger = StructuredLogger()
+
+# Log specific events
+logger.log_hallucination("search_web", confidence=0.85, reason="Schema mismatch")
+logger.log_circuit_breaker_opened("external_api")
+logger.log_budget_exceeded("query_db", spent=5.25, limit=5.00)
+logger.log_retry("unreliable_api", attempt=3)
+
+# Generic event
+logger.log_event("custom_event", tool_name="my_tool", severity="high")</code></pre>
+</div>
+
+<h2 id="backends">Backend Integration</h2>
+<p>Configure your OTel exporter as usual — agentguard emits standard OTel spans:</p>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <span class="code-block-lang">python</span>
+    <button class="copy-btn" aria-label="Copy code">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copy
+    </button>
+  </div>
+  <pre><code data-lang="python"># Jaeger
+from opentelemetry.exporter.jaeger.thrift import JaegerExporter
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
+
+provider = TracerProvider()
+provider.add_span_processor(BatchSpanProcessor(JaegerExporter()))
+trace.set_tracer_provider(provider)
+
+# Then instrument agentguard
+from agentguard.telemetry import instrument_agentguard
+instrument_agentguard()</code></pre>
+</div>
+
+<div class="callout callout-info">
+  <div class="callout-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> Install OTel extras</div>
+  <p>Install OpenTelemetry support with: <code>pip install awesome-agentguard[otel]</code>. Without it, <code>instrument_agentguard()</code> still works but emits no-op spans.</p>
+</div>
+
+
+    <div class="page-nav">
+<a href="./benchmarking.html" class="page-nav-item prev"><div class="page-nav-label">Previous</div><div class="page-nav-title">&larr; Benchmarking</div></a>
+<a href="./middleware.html" class="page-nav-item next"><div class="page-nav-label">Next</div><div class="page-nav-title">Middleware Pipeline &rarr;</div></a>
+</div>
+
+    <a href="https://github.com/rigvedrs/agentguard/edit/main/docs/telemetry.html" target="_blank" rel="noopener noreferrer" class="edit-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Edit this page on GitHub
+    </a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="https://github.com/rigvedrs/agentguard" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pypi.org/project/awesome-agentguard/" target="_blank" rel="noopener noreferrer">PyPI</a>
+        <a href="https://rigvedrs.github.io/agentguard/" target="_blank" rel="noopener noreferrer">Full Docs</a>
+        <a href="./api-reference.html">API Reference</a>
+        <a href="../index.html">Home</a>
+      </div>
+      <p class="footer-credit">Built by <a href="https://github.com/rigvedshirvalkar" target="_blank" rel="noopener noreferrer">Rigved Shirvalkar</a> · Released under the MIT License</p>
+    </div>
+  </footer>
+</main>
+
+<script src="../app.js"></script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>
